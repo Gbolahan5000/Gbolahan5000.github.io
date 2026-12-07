@@ -160,7 +160,7 @@
   .skill b{display:block;font-size:.98rem;margin-bottom:6px}
   .skill small{color:var(--muted);font-size:.82rem;line-height:1.5}
   /* PROJECTS */
-  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .proj{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .18s,border-color .2s,box-shadow .25s;display:flex;flex-direction:column}
   .proj:hover{transform:translateY(-5px);border-color:rgba(79,156,249,.4);box-shadow:0 24px 50px -28px rgba(79,156,249,.4)}
   .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
@@ -170,7 +170,7 @@
   .src{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:4px 10px;border-radius:999px;border:1px dashed rgba(159,176,207,.4);color:var(--muted);margin-bottom:12px}
   .proj-lead{grid-column:1 / -1;border-color:rgba(52,224,184,.3);background:linear-gradient(150deg,var(--card2),var(--card))}
   .proj-lead h3{font-size:1.45rem}
-  .lead-body{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .lead-body{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
   .lead-body p{margin-bottom:0}
   .lead-list{list-style:none;display:grid;gap:9px}
   .lead-list li{position:relative;padding-left:20px;color:var(--muted);font-size:.92rem}
@@ -212,6 +212,9 @@
   .about-side{display:flex;flex-direction:column;gap:20px}
   .photo-frame{width:170px;height:170px;border-radius:50%;padding:4px;background:var(--accent-grad);box-shadow:0 20px 50px -20px rgba(79,156,249,.5);margin:0 auto}
   .photo-frame img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+    .shot{margin:0 0 16px;min-width:0}
+  .shot img{display:block;width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+  .shot figcaption{font-size:.74rem;color:var(--muted);margin-top:6px;font-family:'JetBrains Mono',monospace}
   /* reveal */
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
@@ -358,8 +361,9 @@
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-tag">04 — Projects</span><h2>Selected analytical work</h2></div>
     <div class="proj-grid">
-      <article class="proj proj-lead reveal">
+      <article class="proj reveal">
         <div class="proj-top"><h3>MEP Project Cost Analysis</h3><span class="ico">🏗️</span></div>
+        <figure class="shot"><img src="assets/shots/mep-cash-controls.webp" alt="MEP Project Operations dashboard, cash and controls page: overdue receivables, unpaid balance by age, projects with the largest overdue balances, and change orders by approval status" loading="lazy" /><figcaption>Dashboard: cash and controls page (simulated data)</figcaption></figure>
         <span class="src">Simulated case study · fictional contractor · Excel</span>
         <div class="lead-body">
           <p>Where is material and procurement spend running above plan, and is the overrun concentrated or spread across the portfolio? I answered that for a fictional Nigerian MEP contractor: 80 concurrent projects, 688 work orders, 1,350 purchase orders and ₦21.4bn of PO value.</p>
@@ -379,6 +383,7 @@
 
       <article class="proj reveal">
         <div class="proj-top"><h3>Vaultly SaaS Analytics</h3><span class="ico">📈</span></div>
+        <figure class="shot"><img src="assets/shots/vaultly-exec-summary.webp" alt="Vaultly executive summary dashboard showing MRR, churn rate, LTV, CAC, the revenue trend and churn by age group" loading="lazy" /><figcaption>Dashboard: executive summary (fictional data)</figcaption></figure>
         <span class="src">Case study · fictional SaaS startup</span>
         <p>Built a SQL Server → Power BI pipeline across six source tables for a fictional B2C personal finance SaaS, modelling MRR, churn, LTV, CAC and the onboarding funnel to answer five questions from a CFO, a head of marketing and a head of product.</p>
         <div class="tags"><span class="tag">SQL Server</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Cohort &amp; Churn</span></div>
@@ -387,6 +392,7 @@
       </article>
       <article class="proj reveal">
         <div class="proj-top"><h3>Clinical Efficiency &amp; Revenue Integrity</h3><span class="ico">🏥</span></div>
+        <figure class="shot"><img src="assets/shots/clinical-financial.webp" alt="Clinical financial view dashboard showing total billing, average length of stay, billing trend by month and billing by insurer" loading="lazy" /><figcaption>Dashboard: financial view (public data)</figcaption></figure>
         <span class="src">Public dataset · Kaggle</span>
         <p>Six years of hospital records (55,000 rows, $1.42B in billings, 2019–2024) compared against length of stay to see whether revenue growth was matched by capacity. Flagged a 22.98% YoY revenue expansion sitting against capacity bottlenecks.</p>
         <div class="tags"><span class="tag">Excel</span><span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag">Healthcare</span></div>
@@ -395,6 +401,7 @@
       </article>
       <article class="proj reveal">
         <div class="proj-top"><h3>Rail Operations Analytics</h3><span class="ico">🚆</span></div>
+        <figure class="shot"><img src="assets/shots/rail-dashboard.webp" alt="Rail Operations dashboard showing total revenue, ticket and passenger counts, top routes, and a peak-demand heatmap by hour and weekday" loading="lazy" /><figcaption>Dashboard: rail operations (simulated data)</figcaption></figure>
         <span class="src">Simulated scenario · Data Analyst Playbook</span>
         <p>Analysed 400K+ ticket transactions and 640K passenger trips across a simulated rail network to understand demand, revenue per route and staffing pressure, then proposed route-level and scheduling changes from the time-series pattern.</p>
         <div class="tags"><span class="tag">SQL</span><span class="tag">Time-Series</span><span class="tag">Logistics</span><span class="tag">Optimization</span></div>
