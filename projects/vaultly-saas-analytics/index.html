@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>(function(){try{var s=localStorage.getItem('theme');var t=(s==='light'||s==='dark')?s:(matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
+<meta name="color-scheme" content="dark light" />
 <link rel="stylesheet" href="/pages.css" />
 <script type="application/ld+json">
 {
@@ -62,7 +64,7 @@
 </script>
 </head>
 <body>
-<nav><div class="wrap nav-in"><a class="brand" href="/">Yusuf <span>Lawal</span></a><a class="back" href="/">← Back to portfolio</a></div></nav>
+<nav><div class="wrap nav-in"><a class="brand" href="/">Yusuf <span>Lawal</span></a><div class="nav-r"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="i-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 11.9A7 7 0 018.1 3.5a7 7 0 108.4 8.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.2v1.9M10 15.9v1.9M2.2 10h1.9M15.9 10h1.9M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a class="back" href="/">← Back to portfolio</a></div></div></nav>
 <main><div class="wrap">
 <p class="crumbs"><a href="https://gbolahan5000.github.io/">Home</a> / <a href="https://gbolahan5000.github.io/#projects">Projects</a> / Vaultly SaaS Analytics</p>
 <h1>Vaultly SaaS Analytics</h1>
@@ -75,5 +77,6 @@
 </div></main>
 <footer><div class="wrap">© Yusuf Lawal · Data &amp; Business Analyst, Lagos, Nigeria · <a href="mailto:gblawal00@gmail.com">gblawal00@gmail.com</a></div></footer>
 <script src="/contact-fallback.js" defer></script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeToggle');function a(t){r.setAttribute('data-theme',t);if(b)b.setAttribute('aria-label',t==='light'?'Switch to dark mode':'Switch to light mode')}a(r.getAttribute('data-theme')||'dark');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';a(n);try{localStorage.setItem('theme',n)}catch(e){}});var mq=matchMedia&&matchMedia('(prefers-color-scheme: light)');if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){var s=null;try{s=localStorage.getItem('theme')}catch(x){}if(!s)a(e.matches?'light':'dark')})})();</script>
 </body>
 </html>
